@@ -51,7 +51,7 @@ export default function Home() {
     <div className="page">
       <header className="hero">
         <div className="hero-inner">
-          <h1 className="title">Namamu</h1>
+          <h1 className="title">Ruri Febriyanti</h1>
           <p className="tag">Web Developer • Creative Portfolio</p>
         </div>
       </header>
@@ -60,9 +60,7 @@ export default function Home() {
         <section className="about card">
           <h2>Tentang Saya</h2>
           <p>
-            Halo! Saya seorang mahasiswa/pengembang web yang menyukai desain bersih,
-            warna-warna lembut, dan pengalaman pengguna yang hangat. Ini adalah
-            portofolio sederhana yang menampilkan beberapa hasil kerja.
+            Halo! Saya seorang mahasiswa yang tertarik degan pengembangan web. Ini adalah portofolio sederhana yang menampilkan beberapa proyek perkuliahan yang berhubungan dengan pengembangan web.
           </p>
         </section>
 
@@ -71,11 +69,11 @@ export default function Home() {
           <div className="photos">
             <div className="photo">
             <img src="/images/photo1.jpeg" alt="Foto proyek 1" />
-              <p className="caption">Foto 1 — Deskripsi singkat.</p>
+              <p className="caption">Prototype Coffee Shop — Proyek perancangan prototype aplikasi.</p>
             </div>
             <div className="photo">
               <img src="/images/photo2.jpeg" alt="Foto proyek 2" />
-              <p className="caption">Foto 2 — Deskripsi singkat.</p>
+              <p className="caption">Website Company Profile — Proyek yang dikerjakan untuk menerapkan teori Desain Web.</p>
             </div>
           </div>
         </section>
@@ -110,7 +108,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="container">
-          <small>© {new Date().getFullYear()} Namamu — Portofolio</small>
+          <small>© {new Date().getFullYear()} Ruri Febriyanti — Portofolio</small>
         </div>
       </footer>
     </div>
