@@ -1,19 +1,21 @@
 // pages/index.js
-import { useEffect, useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 export default function Home() {
   const [projects, setProjects] = useState([])
   const [status, setStatus] = useState('')
+  const [sending, setSending] = useState(false)
 
   useEffect(() => {
+    // contoh fetch (silent failure allowed)
     async function load() {
       try {
         const res = await fetch('/api/projects')
+        if (!res.ok) return setProjects([])
         const data = await res.json()
         setProjects(data)
       } catch (e) {
         setProjects([])
-        console.error(e)
       }
     }
     load()
@@ -21,6 +23,7 @@ export default function Home() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    setSending(true)
     setStatus('Mengirim...')
     const form = Object.fromEntries(new FormData(e.target))
     try {
@@ -29,56 +32,87 @@ export default function Home() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form)
       })
-      const j = await res.json()
+      const json = await res.json()
       if (res.ok) {
-        setStatus('Pesan terkirim. Terima kasih!')
+        setStatus('Pesan terkirim — terima kasih! ❤️')
         e.target.reset()
       } else {
-        setStatus('Gagal: ' + (j.error || res.statusText))
+        setStatus('Gagal mengirim: ' + (json.error || res.statusText))
       }
     } catch (err) {
-      setStatus('Terjadi error saat mengirim.')
       console.error(err)
+      setStatus('Terjadi kesalahan saat mengirim.')
+    } finally {
+      setSending(false)
     }
   }
 
   return (
-    <>
-      <header>
-        <div className="container">
-          <h1>Ruri Febriyanti's Portofolio</h1>
-          <p>Web Developer / Mahasiswa</p>
+    <div className="page">
+      <header className="hero">
+        <div className="hero-inner">
+          <h1 className="title">Namamu</h1>
+          <p className="tag">Web Developer • Creative Portfolio</p>
         </div>
       </header>
 
       <main className="container">
-        <section id="about">
-          <h2>Tentang</h2>
-          <p>Halo! Saya Ruri, ni contoh portofolio berbasis Next.js dengan REST API.</p>
+        <section className="about card">
+          <h2>Tentang Saya</h2>
+          <p>
+            Halo! Saya seorang mahasiswa/pengembang web yang menyukai desain bersih,
+            warna-warna lembut, dan pengalaman pengguna yang hangat. Ini adalah
+            portofolio sederhana yang menampilkan beberapa hasil kerja.
+          </p>
         </section>
 
-        <section id="projects">
-          <h2>Proyek</h2>
-          {projects.length === 0 ? <p>Memuat proyek...</p> : projects.map(p => (
-            <article key={p.id} className="project">
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              {p.url && <a href={p.url} target="_blank" rel="noreferrer">Lihat</a>}
-            </article>
-          ))}
+        <section className="gallery card">
+          <h2>Galeri</h2>
+          <div className="photos">
+            <div className="photo">
+            <img src="/images/photo1.jpeg" alt="Foto proyek 1" />
+              <p className="caption">Foto 1 — Deskripsi singkat.</p>
+            </div>
+            <div className="photo">
+              <img src="/images/photo2.jpeg" alt="Foto proyek 2" />
+              <p className="caption">Foto 2 — Deskripsi singkat.</p>
+            </div>
+          </div>
         </section>
 
-        <section id="contact">
+        <section className="contact card">
           <h2>Kontak</h2>
-          <form onSubmit={handleSubmit}>
-            <input name="name" placeholder="Nama" required />
-            <input name="email" type="email" placeholder="Email" required />
-            <textarea name="message" placeholder="Pesan" required />
-            <button type="submit">Kirim</button>
+          <form onSubmit={handleSubmit} className="contact-form" aria-label="Form kontak">
+            <label>
+              <span>Nama</span>
+              <input name="name" type="text" required />
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" required />
+            </label>
+
+            <label>
+              <span>Pesan</span>
+              <textarea name="message" rows="5" required />
+            </label>
+
+            <div className="form-row">
+              <button type="submit" disabled={sending}>
+                {sending ? 'Mengirim...' : 'Kirim Pesan'}
+              </button>
+              <div className="status" role="status" aria-live="polite">{status}</div>
+            </div>
           </form>
-          <p>{status}</p>
         </section>
       </main>
-    </>
+
+      <footer className="footer">
+        <div className="container">
+          <small>© {new Date().getFullYear()} Namamu — Portofolio</small>
+        </div>
+      </footer>
+    </div>
   )
 }
